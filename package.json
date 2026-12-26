@@ -1,0 +1,16 @@
+{
+  "name": "kalima",
+  "version": "1.0.0",
+  "private": true,
+  "description": "كلمة - Arabic five-letter word duel",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "puppeteer-core": "^26.3.0"
+  }
+}
