@@ -226,6 +226,20 @@ body {
   75% { transform: translateX(-3px); }
 }
 
+.tiles.fixed { flex: 0 0 auto; grid-auto-rows: auto; }
+.tiles.fixed .tile { aspect-ratio: 1 / 1; min-height: 0; }
+
+.lm-body .plus { margin-inline-start: 3px; }
+
+.tile.answer { background: linear-gradient(160deg, #2c2748, #1b1630); border-color: rgba(233, 196, 106, 0.65); color: var(--gold-soft); }
+
+.board-solved-body.spent { color: var(--gold-soft); }
+.board-solved-body.spent span { font-size: 11px; letter-spacing: 0; }
+
+.board-solved-tag.spent { background: linear-gradient(160deg, rgba(233, 196, 106, 0.9), rgba(184, 134, 43, 0.9)); color: #1a1033; }
+
+.lm-body .plus.zero { color: var(--muted); }
+
 .board-solved-body {
   flex: 1;
   display: flex;

@@ -92,7 +92,7 @@
           solvedBy: b.solvedBy,
           tries: b.tries,
           pts: b.pts,
-          display: b.solved ? b.display : null,
+          display: b.solved || b.rows.length >= b.tries ? b.display : null,
         };
       }),
       players: [
@@ -204,24 +204,29 @@
       head.appendChild(right);
       card.appendChild(head);
 
-      if (b.solved && b.display) {
+      if (b.display) {
         var tiles = document.createElement('div');
-        tiles.className = 'tiles';
+        tiles.className = 'tiles fixed';
         b.display.forEach(function (ch) {
           var t = document.createElement('div');
-          t.className = 'tile green';
+          t.className = 'tile ' + (b.solved ? 'green' : 'answer');
           t.textContent = ch;
           tiles.appendChild(t);
         });
         card.appendChild(tiles);
         var body = document.createElement('div');
         body.className = 'board-solved-body';
-        body.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v2a3 3 0 0 0 3 3"/><path d="M17 6h3v2a3 3 0 0 1-3 3"/><path d="M12 14v4"/><path d="M8 21h8"/></svg><span>حل اللوحة</span>';
+        if (b.solved) {
+          body.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v2a3 3 0 0 0 3 3"/><path d="M17 6h3v2a3 3 0 0 1-3 3"/><path d="M12 14v4"/><path d="M8 21h8"/></svg><span>حل اللوحة</span>';
+        } else {
+          body.classList.add('spent');
+          body.innerHTML = '<span>انتهت المحاولات</span>';
+        }
         card.appendChild(body);
         var tag = document.createElement('div');
-        tag.className = 'board-solved-tag';
+        tag.className = 'board-solved-tag' + (b.solved ? '' : ' spent');
         var who = m.players[b.solvedBy] ? m.players[b.solvedBy].name : '';
-        tag.textContent = 'تم الحل' + (who ? ' · ' + who : '');
+        tag.textContent = b.solved ? ('تم الحل' + (who ? ' · ' + who : '')) : 'الكلمة كانت';
         card.appendChild(tag);
       } else {
         var grid = document.createElement('div');
@@ -282,9 +287,9 @@
     var nm = m.players[lm.p] ? m.players[lm.p].name : '';
     who.textContent = nm ? ' · ' + nm : '';
     wrap.appendChild(who);
-    if (lm.pts) {
+    if (lm.pts !== undefined && lm.pts !== null) {
       var plus = document.createElement('span');
-      plus.className = 'plus';
+      plus.className = 'plus' + (lm.pts === 0 ? ' zero' : '');
       plus.textContent = '+' + lm.pts;
       wrap.appendChild(plus);
     }

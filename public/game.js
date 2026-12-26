@@ -74,7 +74,35 @@
       tries: tries || 6,
       pts: 0,
       draft: [],
+      // what this board has already told the players: letters known to be in the
+      // word, and positions already confirmed. Points are only for new information.
+      known: { letters: {}, positions: {} },
     };
+  }
+
+  // Awards points only for what this guess newly reveals on this board.
+  function scoreNovel(board, marks, guessLetters) {
+    const known = board.known || (board.known = { letters: {}, positions: {} });
+    let points = 0;
+    const novel = [];
+    marks.forEach((mark, i) => {
+      const ch = normLetter(guessLetters[i]);
+      if (mark === 'green') {
+        if (!known.positions[i]) {
+          points += POINTS.green;
+          novel.push(i);
+        }
+        known.positions[i] = true;
+        known.letters[ch] = true;
+      } else if (mark === 'yellow') {
+        if (!known.letters[ch]) {
+          points += POINTS.yellow;
+          novel.push(i);
+          known.letters[ch] = true;
+        }
+      }
+    });
+    return { points, novel };
   }
 
   function newGame(answers, tries) {
@@ -108,16 +136,18 @@
     if (guessList && !guessList.has(normalized)) return { ok: false, error: 'unknown' };
 
     const result = scoreGuess(letters, board.display);
-    board.rows.push({ l: letters, m: result.marks, p: playerIndex, pts: result.points });
-    board.pts += result.points;
+    const novelty = scoreNovel(board, result.marks, letters);
+    const points = novelty.points + (result.solved ? POINTS.solve : 0);
+    board.rows.push({ l: letters, m: result.marks, p: playerIndex, pts: points });
+    board.pts += points;
     board.draft = [];
     if (result.solved) {
       board.solved = true;
       board.solvedBy = playerIndex;
     }
-    game.lastMove = { l: letters, m: result.marks, p: playerIndex, b: boardIndex, pts: result.points };
+    game.lastMove = { l: letters, m: result.marks, p: playerIndex, b: boardIndex, pts: points };
     if (gameOver(game)) game.status = 'over';
-    return { ok: true, points: result.points, solved: result.solved, marks: result.marks };
+    return { ok: true, points, solved: result.solved, marks: result.marks, novel: novelty.novel };
   }
 
   const api = {
@@ -126,6 +156,7 @@
     normWord,
     toLetters,
     scoreGuess,
+    scoreNovel,
     newBoard,
     newGame,
     applyGuess,

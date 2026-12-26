@@ -109,7 +109,7 @@ function view(room, viewerId) {
       solvedBy: b.solvedBy,
       tries: b.tries,
       pts: b.pts,
-      display: b.solved ? b.display : null,
+      display: b.solved || b.rows.length >= b.tries ? b.display : null,
     })),
     chat: room.chat.slice(-30),
     lastMove: room.lastMove,

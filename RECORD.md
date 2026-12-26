@@ -14,6 +14,22 @@
 - Solving a board: 20 points on top of the letter points.
 - A board's header shows that board's running total. A player's score at the top is the sum of the points that player earned across the boards. Totals are always recomputed from the guesses, never carried over.
 
+#### Points are only for new information
+
+Each board keeps what it has already revealed: which letters are known to be in the word, and which positions are confirmed. A guess is paid only for what it adds to that knowledge.
+
+- A green scores 10 only if that position was not already confirmed on this board.
+- A yellow scores 5 only if that letter was not already known to be in the word.
+- A letter or position already known scores nothing, even if the guess repeats it.
+- The 20 for solving a board is always paid.
+
+Example: the opponent guesses إعجاب and the word is إبلاغ, so ا at the first position and ا at the fourth are known. The next player guesses إبلاغ and scores 10 + 10 + 10 for the three new positions, 0 for the two already known, plus 20 for solving: 50, not 70. The last-move strip shows the points that move actually earned, including +0.
+
+### Closing a board
+
+- A board closes when it is solved or when its six tries are used up.
+- Either way the board locks and shows its word: a solved board in green with "تم الحل" and the name of the player who solved it, an exhausted board in gold-bordered tiles with "انتهت المحاولات" and "الكلمة كانت".
+
 ### Keyboard
 
 - The keyboard is drawn inside the app (not the phone keyboard): the standard Arabic layout in three rows plus a fourth row with أ إ آ ئ ؤ, backspace and submit.
