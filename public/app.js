@@ -205,6 +205,13 @@
       card.appendChild(head);
 
       if (b.display) {
+        var closed = document.createElement('div');
+        closed.className = 'board-closed';
+        var label = document.createElement('div');
+        label.className = 'closed-label ' + (b.solved ? 'solved' : 'spent');
+        var who = m.players[b.solvedBy] ? m.players[b.solvedBy].name : '';
+        label.textContent = b.solved ? ('تم الحل' + (who ? ' · ' + who : '')) : 'الكلمة كانت';
+        closed.appendChild(label);
         var tiles = document.createElement('div');
         tiles.className = 'tiles fixed';
         b.display.forEach(function (ch) {
@@ -213,21 +220,14 @@
           t.textContent = ch;
           tiles.appendChild(t);
         });
-        card.appendChild(tiles);
-        var body = document.createElement('div');
-        body.className = 'board-solved-body';
-        if (b.solved) {
-          body.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v2a3 3 0 0 0 3 3"/><path d="M17 6h3v2a3 3 0 0 1-3 3"/><path d="M12 14v4"/><path d="M8 21h8"/></svg><span>حل اللوحة</span>';
-        } else {
-          body.classList.add('spent');
-          body.innerHTML = '<span>انتهت المحاولات</span>';
+        closed.appendChild(tiles);
+        if (!b.solved) {
+          var note = document.createElement('div');
+          note.className = 'closed-note';
+          note.textContent = 'انتهت المحاولات';
+          closed.appendChild(note);
         }
-        card.appendChild(body);
-        var tag = document.createElement('div');
-        tag.className = 'board-solved-tag' + (b.solved ? '' : ' spent');
-        var who = m.players[b.solvedBy] ? m.players[b.solvedBy].name : '';
-        tag.textContent = b.solved ? ('تم الحل' + (who ? ' · ' + who : '')) : 'الكلمة كانت';
-        card.appendChild(tag);
+        card.appendChild(closed);
       } else {
         var grid = document.createElement('div');
         grid.className = 'tiles';

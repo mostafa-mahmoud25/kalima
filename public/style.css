@@ -233,39 +233,24 @@ body {
 
 .tile.answer { background: linear-gradient(160deg, #2c2748, #1b1630); border-color: rgba(233, 196, 106, 0.65); color: var(--gold-soft); }
 
-.board-solved-body.spent { color: var(--gold-soft); }
-.board-solved-body.spent span { font-size: 11px; letter-spacing: 0; }
+.board-closed { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 7px; min-height: 0; }
 
-.board-solved-tag.spent { background: linear-gradient(160deg, rgba(233, 196, 106, 0.9), rgba(184, 134, 43, 0.9)); color: #1a1033; }
+.closed-label {
+  align-self: center;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+  animation: pop 0.35s ease both;
+}
+
+.closed-label.solved { background: linear-gradient(160deg, #8ff3e6, var(--cyan)); color: #06231d; }
+.closed-label.spent { background: linear-gradient(160deg, rgba(233, 196, 106, 0.95), rgba(184, 134, 43, 0.95)); color: #1a1033; }
+
+.closed-note { align-self: center; font-size: 10px; color: var(--muted); }
 
 .lm-body .plus.zero { color: var(--muted); }
-
-.board-solved-body {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  color: var(--cyan);
-  font-size: 11px;
-  letter-spacing: 1px;
-}
-
-.board-solved-body svg { width: 34px; height: 34px; opacity: .9; }
-
-.board-solved-tag {
-  position: relative;
-  margin-top: 5px;
-  text-align: center;
-  font-size: 10px;
-  color: #06231d;
-  background: linear-gradient(160deg, #8ff3e6, var(--cyan));
-  border-radius: 7px;
-  padding: 3px 0;
-  font-weight: 700;
-  animation: pop 0.4s ease both;
-}
 
 @keyframes pop { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
